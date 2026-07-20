@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UAV DoS Detection SOC Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <header class="dashboard-header">
+            <div class="logo-area">
+                <span class="shield-icon">🛡️</span>
+                <h1>UAV DoS Detection <span class="accent-text">SOC Dashboard</span></h1>
+            </div>
+            
+            <div class="status-indicator live-active">
+                <div class="pulse-container">
+                    <span class="pulse-ring"></span>
+                    <span class="pulse-dot"></span>
+                </div>
+                <div class="status-meta">
+                    <span class="status-label">SYSTEM LIVE</span>
+                    <span id="live-clock" class="status-clock">00:00:00 LOCAL</span>
+                </div>
+            </div>
+        </header>
+
+        <section class="cards-grid">
+            <div class="card card-total">
+                <div class="card-info">
+                    <h2>Total Packets</h2>
+                    <h1 id="total">0</h1>
+                </div>
+            </div>
+            <div class="card card-normal">
+                <div class="card-info">
+                    <h2>Normal Traffic</h2>
+                    <h1 id="normal">0</h1>
+                </div>
+            </div>
+            <div class="card card-attack">
+                <div class="card-info">
+                    <h2>Attack Traffic</h2>
+                    <h1 id="attack" class="text-danger">0</h1>
+                </div>
+            </div>
+        </section>
+
+        <section class="charts-grid">
+            <div class="chart-container">
+                <h3>Traffic Distribution</h3>
+                <div class="chart-wrapper">
+                    <canvas id="pieChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-container">
+                <h3>Top Source IPs</h3>
+                <div class="chart-wrapper">
+                    <canvas id="barChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="table-section">
+            <h3>Recent Threat Detections</h3>
+            <div class="table-wrapper">
+                <table id="table">
+                    <thead>
+                        <tr>
+                            <th>Timestamp</th>
+                            <th>Source IP</th>
+                            <th>Destination IP</th>
+                            <th>Status / Prediction</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
